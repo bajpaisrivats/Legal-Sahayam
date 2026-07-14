@@ -1,0 +1,25 @@
+{
+  "name": "legal-sahayam",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:core-api\" \"npm run dev:web\"",
+    "dev:core-api": "npm run dev -w services/core-api",
+    "dev:web": "npm run dev -w apps/web",
+    "build": "npm run build -w shared && npm run build -w services/core-api && npm run build -w apps/web",
+    "test": "npm run test -w services/core-api",
+    "test:unit": "npm run test:unit -w services/core-api",
+    "test:integration": "npm run test:integration -w services/core-api",
+    "lint": "npm run lint -w services/core-api && npm run lint -w apps/web",
+    "clean": "npm run clean -w services/core-api && npm run clean -w apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.0"
+  }
+}
